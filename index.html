@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IJCNN 2027 Special Session</title>
+<meta name="description" content="IJCNN 2027 Special Session (2nd Edition): Novel Networks in Human-Machine Collaboration: Paradigms, Methods, and Applications. June 14-18, 2027, Cape Town, South Africa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal academic invitation, warm and confident, uncluttered.
+   IDEA: a postcard from the host city, Cape Town: Table Mountain over Table Bay at dusk.
+   PICTURE: layered SVG of the flat-topped mountain, Lion's Head, the bay and a horizon sun.
+   COLOUR and TYPE: deep bay teal, sandstone, king-protea pink accent; Sora + Source Sans 3.
+   LAYOUT: full-bleed hero postcard, sticky section links, single readable column with card grids. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0c1a1f);--soft:light-dark(#f3f7f7,#122429);--ink:light-dark(#13262c,#e7efef);
+ --mute:light-dark(#4d6268,#a6b9bc);--line:light-dark(#dbe5e6,#23393f);
+ --bay:#0e4f5c;--bay2:#167384;--sand:#e9c9a1;--protea:#c8336a;--protea-ink:light-dark(#b02a5c,#f07aa6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--protea-ink)}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:22px}
+h3{font-size:19px}
+.wrap{max-width:1140px;margin:0 auto}
+.band{padding:clamp(40px,5vw,72px) max(5vw,16px)}
+.band.soft{background:var(--soft)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:0 max(5vw,16px)}
+nav b{font-family:Sora,sans-serif;font-size:15px;white-space:nowrap}
+.scroll{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:16px 10px}
+.scroll a:hover,.scroll a:focus-visible{color:var(--protea-ink)}
+
+/* hero */
+.hero{position:relative;color:#fff;background:linear-gradient(180deg,#f2a07b 0%,#e7889a 30%,#5d6f9c 62%,#0e4f5c 100%);overflow:hidden}
+.hero svg{display:block;width:100%;height:clamp(190px,26vw,340px);margin-top:-30px}
+.hero .in{position:relative;padding:clamp(44px,6vw,84px) max(5vw,16px) 0;max-width:1140px;margin:0 auto}
+.badge{display:inline-block;background:var(--protea);color:#fff;font-weight:700;font-size:14px;padding:5px 12px;border-radius:999px;margin-bottom:18px}
+.hero h1{font-size:clamp(34px,5.4vw,60px);font-weight:800;max-width:900px;text-shadow:0 2px 18px rgba(20,30,50,.25)}
+.hero .sub{font-family:Sora,sans-serif;font-weight:600;font-size:clamp(18px,2.2vw,24px);margin:14px 0 26px;opacity:.95}
+.meta{display:flex;flex-wrap:wrap;gap:10px 26px;font-weight:600;font-size:17px}
+.meta span{white-space:nowrap}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:8px;font-weight:700;text-decoration:none}
+.btn.p{background:#fff;color:var(--bay)}
+.btn.g{border:2px solid rgba(255,255,255,.8);color:#fff}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){.sun{animation:rise 3s ease-out both}@keyframes rise{from{transform:translateY(40px);opacity:0}}}
+
+/* abstract */
+.lead{font-size:clamp(18px,1.6vw,20px);max-width:820px;color:var(--mute);margin:0 0 30px}
+.abs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.abs div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+.abs h3{margin-bottom:8px;color:var(--protea-ink)}
+.abs p{margin:0}
+
+/* topics */
+.topics{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;counter-reset:t}
+.topics li{counter-increment:t;display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:12px;background:var(--soft);font-weight:600}
+.topics li::before{content:counter(t);flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--bay);color:#fff;font:700 15px Sora,sans-serif}
+.note{color:var(--mute);margin-top:16px}
+
+/* dates */
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px)}
+.dates{list-style:none;margin:0;padding:0}
+.dates li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.dates time{font-family:Sora,sans-serif;font-weight:700;white-space:nowrap;color:var(--bay2)}
+:root[data-theme=dark] .dates time{color:#6cc6d6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .dates time{color:#6cc6d6}}
+.dates li.hl time{color:var(--protea-ink)}
+.warn{border:2px solid var(--protea);background:color-mix(in srgb,var(--protea) 8%,var(--bg));border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.box{background:var(--soft);border-radius:12px;padding:24px}
+.box ol{padding-left:20px;margin:10px 0 0}.box li{margin-bottom:8px}
+
+/* organizers */
+.orgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px}
+.org{border:1px solid var(--line);border-radius:12px;padding:22px;background:var(--bg);display:flex;flex-direction:column}
+.av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--bay),var(--bay2));color:#fff;font:700 18px Sora,sans-serif;margin-bottom:12px}
+.org .aff{color:var(--mute);margin:4px 0 0}
+.org details{margin-top:auto}
+.org summary{cursor:pointer;font-weight:700;color:var(--protea-ink);min-height:32px;display:flex;align-items:center}
+.org details p{font-size:15.5px;margin:8px 0 0}
+.links{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 10px;font-size:15px;font-weight:600}
+
+/* previous + contact */
+.prev{display:grid;gap:14px}
+.prev a{display:block;padding:18px 20px;border-radius:12px;border:1px solid var(--line);text-decoration:none;color:var(--ink);background:var(--bg)}
+.prev a:hover{border-color:var(--protea)}
+.prev small{display:block;color:var(--mute);font-size:14px}
+.contact{background:var(--bay);color:#fff;border-radius:14px;padding:28px}
+.contact a{color:#fff;font-weight:700}
+.contact p{margin:8px 0 0}
+footer{background:#0a2a31;color:#bcd3d6;text-align:center;padding:26px 16px;font-size:14px}
+footer a{color:#fff}
+@media(max-width:820px){.abs,.two{grid-template-columns:minmax(0,1fr)}nav b{display:none}}
+@media(max-width:600px){.dates li{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Sections"><div class="wrap">
+ <b>IJCNN 2027 SS</b>
+ <div class="scroll">
+  <a href="#about">About</a><a href="#topics">Topics</a><a href="#dates">Dates</a><a href="#submission">Submission</a><a href="#organizers">Organizers</a><a href="#previous">Previous editions</a><a href="#contact">Contact</a>
+ </div>
+</div></nav>
+
+<header class="hero">
+ <div class="in">
+  <span class="badge">2nd Edition · Special Session at IJCNN 2027</span>
+  <h1>Novel Networks in Human-Machine Collaboration</h1>
+  <p class="sub">Paradigms, Methods, and Applications</p>
+  <div class="meta"><span>June 14–18, 2027</span><span>Cape Town International Convention Centre</span><span>Cape Town, South Africa</span></div>
+  <div class="cta">
+   <a class="btn p" href="#submission">How to submit</a>
+   <a class="btn g" href="https://ijcnn.org/" target="_blank" rel="noopener">IJCNN 2027 official site</a>
+  </div>
+ </div>
+ <svg viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+   <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b5d7e"/><stop offset="1" stop-color="#26405a"/></linearGradient>
+   <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c4660"/><stop offset="1" stop-color="#173246"/></linearGradient>
+   <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b6b7c"/><stop offset="1" stop-color="#0b3d48"/></linearGradient>
+   <radialGradient id="glow"><stop offset="0" stop-color="#ffe3b3" stop-opacity=".9"/><stop offset="1" stop-color="#ffe3b3" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g class="sun"><circle cx="1330" cy="110" r="120" fill="url(#glow)"/><circle cx="1330" cy="112" r="34" fill="#ffd9a0"/></g>
+  <!-- far ridge -->
+  <path d="M0 300 C140 270 230 285 330 262 C420 244 470 258 560 250 L1440 262 L1440 420 L0 420Z" fill="url(#m1)" opacity=".7"/>
+  <!-- Table Mountain with Devil's Peak and Lion's Head -->
+  <path d="M120 330 L250 200 L300 150 L330 168 L360 132 L392 128 L420 110 L1010 108 L1040 116 L1090 150 L1160 210 L1215 230 L1260 214 L1295 180 L1322 170 L1350 196 L1385 258 L1440 300 L1440 420 L120 420Z" fill="url(#m2)"/>
+  <path d="M420 110 L1010 108 L1040 116 L1030 124 L430 122Z" fill="#e9c9a1" opacity=".35"/>
+  <path d="M520 122 L540 330 M640 122 L650 330 M760 121 L770 330 M880 120 L885 330" stroke="#0f2a3a" stroke-opacity=".35" stroke-width="3"/>
+  <!-- city lights -->
+  <g fill="#ffd27a" opacity=".85"><circle cx="300" cy="342" r="2.4"/><circle cx="340" cy="348" r="2"/><circle cx="420" cy="340" r="2.4"/><circle cx="500" cy="346" r="2"/><circle cx="560" cy="338" r="2.4"/><circle cx="640" cy="345" r="2"/><circle cx="720" cy="340" r="2.4"/><circle cx="800" cy="347" r="2"/><circle cx="880" cy="341" r="2.4"/><circle cx="960" cy="346" r="2"/><circle cx="1040" cy="339" r="2.4"/><circle cx="1120" cy="345" r="2"/><circle cx="1200" cy="340" r="2.4"/></g>
+  <!-- bay -->
+  <path d="M0 356 C300 348 700 360 1440 350 L1440 420 L0 420Z" fill="url(#sea)"/>
+  <path d="M140 378 H260 M420 388 H560 M760 376 H900 M1060 392 H1220" stroke="#ffe3b3" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
+ </svg>
+</header>
+
+<section class="band" id="about"><div class="wrap">
+ <h2>About the special session</h2>
+ <p class="lead">The 2027 International Joint Conference on Neural Networks (IJCNN 2027), the flagship conference of the International Neural Network Society (INNS) and the IEEE Computational Intelligence Society, will be held in Cape Town, South Africa. Building on the first edition at IJCNN 2026 (WCCI 2026, Maastricht), this second edition focuses on neural network innovations that support adaptive, reliable, and human-centered collaborative intelligence.</p>
+ <div class="abs">
+  <div><h3>Motivations</h3><p>The rapid advancement of neural networks, robotics, and immersive technologies is reshaping human-machine collaboration, enabling intelligent systems to evolve from passive tools into adaptive and autonomous partners. Emerging technologies, including multimodal foundation models, imitation learning, reinforcement learning, and neural architecture optimization, provide new opportunities to address these challenges. Building upon the foundation established by the first edition, this second edition aims to further explore neural network innovations that support adaptive, reliable, and human-centered collaborative intelligence.</p></div>
+  <div><h3>Objectives</h3><p>This special session aims to bring together researchers and practitioners to investigate novel neural network paradigms, learning methodologies, and practical applications for human-machine collaboration. Particular attention will be given to multimodal perception, human intention understanding, adaptive decision-making, skill transfer, and intelligent control. The session seeks to advance neural network architectures capable of learning from human demonstrations, adapting to changing environments, and optimizing collaboration strategies through continuous interaction.</p></div>
+  <div><h3>What is new in the 2nd edition</h3><p>This special session aligns closely with the core research interests of IJCNN by emphasizing innovative neural network architectures and learning mechanisms for human-machine collaboration. Compared with the first edition, the second edition places greater emphasis on emerging research directions, including vision-language-action models, neural imitation learning, foundation model-based robotic intelligence, evolutionary neural architecture search, and adaptive shared control. Particular interest is directed toward neural networks that integrate multimodal human inputs, learn transferable manipulation skills, and dynamically adapt to individual operators and environmental changes.</p></div>
+  <div><h3>Significance and impact</h3><p>Intelligent human-machine collaboration has substantial potential to address societal and industrial challenges, including labor shortages, aging populations, accessibility barriers, and hazardous working environments. Neural network-driven collaborative systems can facilitate remote employment, assistive robotics, precision manufacturing, and intelligent healthcare services. By integrating methodological innovations with practical applications, this special session aims to accelerate the development of adaptive and trustworthy collaborative intelligence, contributing to human-centered automation, sustainable industrial transformation, and broader accessibility to advanced robotic technologies.</p></div>
+ </div>
+</div></section>
+
+<section class="band soft" id="topics"><div class="wrap">
+ <h2>Topics of interest</h2>
+ <ul class="topics">
+  <li>Neural image segmentation and visual understanding for human-machine collaboration</li>
+  <li>Neural time-series modeling and human intention prediction</li>
+  <li>Imitation learning and neural skill transfer for human-robot collaboration</li>
+  <li>Deep reinforcement learning and adaptive shared control</li>
+  <li>Neural path planning and intelligent motion generation</li>
+  <li>Multimodal learning and sensor fusion for human-machine interaction</li>
+  <li>Human state estimation and personalized neural adaptation</li>
+ </ul>
+ <p class="note">Topics include, but are not limited to, the above. Submissions on vision-language-action models, foundation model-based robotic intelligence and evolutionary neural architecture search for collaborative systems are especially welcome.</p>
+</div></section>
+
+<section class="band" id="dates"><div class="wrap two">
+ <div>
+  <h2>Important dates</h2>
+  <div class="warn"><strong>Please note:</strong> the dates below are for reference only. The official deadlines announced on the <a href="https://ijcnn.org/" target="_blank" rel="noopener">IJCNN 2027 website</a> always take precedence, including any extensions.</div>
+  <ul class="dates">
+   <li><time>Dec 1, 2026</time><span>Paper submission opens</span></li>
+   <li class="hl"><time>Jan 31, 2027</time><span>Paper submission deadline</span></li>
+   <li><time>Mar 15, 2027</time><span>Acceptance notification</span></li>
+   <li><time>Apr 12, 2027</time><span>Camera-ready submission</span></li>
+   <li><time>Jun 14–18, 2027</time><span>Conference, Cape Town, South Africa</span></li>
+  </ul>
+  <p class="note">All deadlines follow the official IJCNN 2027 schedule. Always confirm the current dates at <a href="https://ijcnn.org/" target="_blank" rel="noopener">ijcnn.org</a> before submitting.</p>
+ </div>
+ <div id="submission">
+  <h2>Submission</h2>
+  <div class="box">
+   <p style="margin:0">Papers submitted to this special session follow the same review process and standards as regular IJCNN 2027 papers and will appear in the conference proceedings.</p>
+   <ol>
+    <li>Prepare a full paper of no more than <strong>six pages</strong> in the IEEE two-column conference format.</li>
+    <li>Submit through the official IJCNN 2027 paper submission system, linked from the <a href="https://ijcnn.org/2027/authors/call-for-papers" target="_blank" rel="noopener">Call for Papers</a>.</li>
+    <li>When submitting, select the special session <strong>“Novel Networks in Human-Machine Collaboration: Paradigms, Methods, and Applications”</strong> as the track or topic.</li>
+   </ol>
+   <p style="margin:12px 0 0">Questions about fit are welcome. Contact the organizers before submitting.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band soft" id="organizers"><div class="wrap">
+ <h2>Organizers</h2>
+ <div class="orgs" id="orgs"></div>
+</div></section>
+
+<section class="band" id="previous"><div class="wrap two">
+ <div>
+  <h2>Previous editions</h2>
+  <div class="prev">
+   <a href="https://ai-data-2025.github.io/IJCNN2026SS/" target="_blank" rel="noopener"><strong>IJCNN 2026 (WCCI 2026, Maastricht)</strong><small>1st edition: Novel Networks in Human-Machine Collaboration: Paradigms, Methods, and Applications</small></a>
+   <a href="https://2025.ijcnn.org/authors/special-sessions#session-3-7" target="_blank" rel="noopener"><strong>IJCNN 2025 (Rome)</strong><small>Related session: Advances in Time-Series Data: Novel Theories, Methods, and Applications</small></a>
+  </div>
+ </div>
+ <div id="contact">
+  <h2>Contact</h2>
+  <div class="contact">
+   <strong style="font-family:Sora,sans-serif;font-size:19px">Dr. Jia Guo</strong>
+   <p>Nagoya University, Japan</p>
+   <p><a href="mailto:guojia314@gmail.com">guojia314@gmail.com</a><br><a href="mailto:guo@nagoya-u.jp">guo@nagoya-u.jp</a></p>
+  </div>
+ </div>
+</div></section>
+
+<footer>
+ IJCNN 2027 Special Session · Novel Networks in Human-Machine Collaboration (2nd Edition)<br>
+ IJCNN 2027 is organized by the International Neural Network Society (INNS) and the IEEE Computational Intelligence Society. Official site: <a href="https://ijcnn.org/" target="_blank" rel="noopener">ijcnn.org</a>
+</footer>
+
+<script>
+{
+const O=[{n:"Dr. Jia Guo",i:"JG",a:"Nagoya University, Japan"},{n:"Dr. Ao Guo",i:"AG",a:"Nagoya University, Japan"},{n:"Prof. Nobuo Kawaguchi",i:"NK",a:"Nagoya University, Japan"},{n:"Prof. Yuji Sato",i:"YS",a:"Hosei University, Japan"},{n:"Dr. Jiacheng Li",i:"JL",a:"Kanagawa University, Japan"},{n:"Prof. Zhiwei Ye",i:"ZY",a:"Hubei University of Technology, China"}];
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById('orgs').innerHTML=O.map(o=>`<div class="org"><div class="av">${esc(o.i)}</div><h3>${esc(o.n)}</h3><div class="aff">${esc(o.a)}</div></div>`).join('');
+}
+</script>
+</body>
+</html>
